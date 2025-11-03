@@ -1,0 +1,50 @@
+<h2>{{ series }} の回答フォーム</h2>
+
+{% if submitted %}
+  <p>すでに全設問を提出済みです。</p>
+{% else %}
+  <form method="post">
+    {% csrf_token %}
+
+    <p>{{ form.student_code.label }}: {{ form.student_code }}</p>
+    <p>{{ form.name.label }}: {{ form.name }}</p>
+    <hr>
+
+    <!-- Q1〜Q5を明示的に表示 -->
+    <div style="margin-bottom: 1em; border: 1px solid #ccc; padding: 10px;">
+      <label>{{ form.q1.label }}</label><br>
+      {{ form.q1 }}<br>
+      <button type="submit" name="question" value="1">この設問を提出する</button>
+    </div>
+
+    <div style="margin-bottom: 1em; border: 1px solid #ccc; padding: 10px;">
+      <label>{{ form.q2.label }}</label><br>
+      {{ form.q2 }}<br>
+      <button type="submit" name="question" value="2">この設問を提出する</button>
+    </div>
+
+    <div style="margin-bottom: 1em; border: 1px solid #ccc; padding: 10px;">
+      <label>{{ form.q3.label }}</label><br>
+      {{ form.q3 }}<br>
+      <button type="submit" name="question" value="3">この設問を提出する</button>
+    </div>
+
+    <div style="margin-bottom: 1em; border: 1px solid #ccc; padding: 10px;">
+      <label>{{ form.q4.label }}</label><br>
+      {{ form.q4 }}<br>
+      <button type="submit" name="question" value="4">この設問を提出する</button>
+    </div>
+
+    <div style="margin-bottom: 1em; border: 1px solid #ccc; padding: 10px;">
+      <label>{{ form.q5.label }}</label><br>
+      {{ form.q5 }}<br>
+      <button type="submit" name="question" value="5">この設問を提出する</button>
+    </div>
+
+    <p style="text-align:right;">
+      <a href="{% url 'logout' %}">🔒 ログアウト</a>
+    </p>
+  </form>
+{% endif %}
+
+<p><a href="{% url 'select_form' %}">← シリーズ選択へ戻る</a></p>

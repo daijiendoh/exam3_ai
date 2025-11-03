@@ -1,0 +1,6 @@
+<h2>解答シリーズ選択</h2>
+<ul>
+  {% for code, label in series_list %}
+  <li><a href="{% url 'answer_form' code %}">{{ label }}</a></li>
+  {% endfor %}
+</ul>

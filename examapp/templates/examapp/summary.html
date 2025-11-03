@@ -1,0 +1,39 @@
+<h2>シリーズ別集計ページ</h2>
+<table border="1" cellpadding="6">
+  <tr>
+    <th>シリーズ</th>
+    <th>提出済み</th>
+    <th>未提出</th>
+    <th>Excel出力</th>
+  </tr>
+  {% for row in summary %}
+  <tr>
+    <td>
+      <a href="{% url 'series_detail' row.series %}">
+        {{ row.series }}
+      </a>
+    </td>
+    <td>{{ row.submitted }}</td>
+    <td>{{ row.pending }}</td>
+    <td>
+      <a href="{% url 'export_series_excel' row.series %}">📘 このシリーズを出力</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<hr>
+
+<p>
+  <a href="{% url 'export_all_excel' %}" style="font-size: 1.1em; font-weight: bold;">
+    📘 全シリーズ一括でExcel出力
+  </a>
+</p>
+
+<p><a href="{% url 'export_answers_csv' %}">CSVでエクスポート</a></p>
+<p><a href="{% url 'export_answers_json' %}">JSONで取得</a></p>
+
+<p style="text-align:right;">
+  <a href="{% url 'logout' %}">🔒 ログアウト</a>
+</p>
+

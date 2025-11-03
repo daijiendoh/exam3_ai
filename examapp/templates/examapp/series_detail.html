@@ -1,0 +1,33 @@
+<h2>{{ series }} の回答一覧（途中も含む）</h2>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>学籍番号</th>
+    <th>氏名</th>
+    <th>Q1</th>
+    <th>Q2</th>
+    <th>Q3</th>
+    <th>Q4</th>
+    <th>Q5</th>
+    <th>状態</th>
+    <th>更新日時</th>
+  </tr>
+  {% for a in answers %}
+  <tr>
+    <td>{{ a.student_code }}</td>
+    <td>{{ a.name }}</td>
+    <td>{{ a.q1|default_if_none:"" }}</td>
+    <td>{{ a.q2|default_if_none:"" }}</td>
+    <td>{{ a.q3|default_if_none:"" }}</td>
+    <td>{{ a.q4|default_if_none:"" }}</td>
+    <td>{{ a.q5|default_if_none:"" }}</td>
+    <td>{% if a.submitted %}✅ 完了{% else %}途中{% endif %}</td>
+    <td>{{ a.created_at|date:"Y-m-d H:i" }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="9">回答はまだありません。</td></tr>
+  {% endfor %}
+</table>
+
+<p><a href="{% url 'export_series_excel' series %}">📘 Excelでダウンロード</a></p>
+<p><a href="{% url 'summary_page' %}">← シリーズ一覧へ戻る</a></p>

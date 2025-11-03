@@ -1,0 +1,7 @@
+<h2>学生ログイン／登録</h2>
+<p>学籍番号と氏名を入力してください（初回は自動登録されます）</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">ログイン</button>
+</form>
